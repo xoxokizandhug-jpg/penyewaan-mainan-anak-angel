@@ -10,20 +10,45 @@
     <!-- FontAwesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --primary-color: #435ebe;
+        }
+
         body {
-            background-color: #f3e5f5; /* Light purple */
-            font-family: sans-serif;
+            background-color: #f2f7ff;
+            font-family: 'Poppins', sans-serif;
+            color: #2b3445;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
+
         .navbar-custom {
-            background-color: #7b1fa2; /* Purple header */
+            background-color: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 1rem 0;
         }
-        .navbar-brand, .nav-link {
-            color: white !important;
+
+        .navbar-brand {
+            color: #435ebe !important;
+            font-weight: 700;
+            font-size: 1.5rem;
         }
+
+        .nav-link {
+            color: #607080 !important;
+            font-weight: 500;
+            margin-left: 1rem;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
         .hero {
             flex: 1;
             display: flex;
@@ -31,27 +56,48 @@
             justify-content: center;
             text-align: center;
             padding: 50px 20px;
+            background: linear-gradient(135deg, #f2f7ff 0%, #ffffff 100%);
         }
+
         .hero h1 {
-            color: #4a148c;
-            font-weight: bold;
-            font-size: 3rem;
+            color: #2b3445;
+            font-weight: 800;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
         }
+
+        .hero p {
+            color: #607080;
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
         .btn-primary {
-            background-color: #7b1fa2;
-            border-color: #6a1b9a;
-            padding: 10px 30px;
-            font-size: 1.2rem;
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(67, 94, 190, 0.2);
+            transition: all 0.3s;
         }
+
         .btn-primary:hover {
-            background-color: #6a1b9a;
-            border-color: #4a148c;
+            background-color: #354a96;
+            border-color: #354a96;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(67, 94, 190, 0.3);
         }
+
         footer {
-            background-color: #4a148c;
-            color: white;
-            padding: 20px 0;
+            background-color: #fff;
+            color: #607080;
+            padding: 30px 0;
             text-align: center;
+            border-top: 1px solid #eef2f7;
         }
     </style>
 </head>

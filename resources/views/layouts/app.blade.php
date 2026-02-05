@@ -23,53 +23,185 @@
   <!-- Select2 -->
   <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+      :root {
+          --primary-color: #435ebe;
+          --secondary-color: #6c757d;
+          --sidebar-bg: #ffffff;
+          --sidebar-text: #25396f;
+          --bg-color: #f2f7ff;
+      }
+
       body {
-          background-color: #f3e5f5; /* Light purple background - simple/plain */
-          font-family: sans-serif; /* Generic font */
+          background-color: var(--bg-color);
+          font-family: 'Poppins', sans-serif;
+          color: #2b3445;
+          font-size: 0.95rem;
       }
-      .navbar-custom {
-          background-color: #7b1fa2; /* Purple header */
-      }
-      .navbar-brand, .nav-link {
-          color: white !important;
-      }
+
+      /* Sidebar Styling */
       .sidebar {
-          background-color: #4a148c; /* Dark purple sidebar */
+          background-color: var(--sidebar-bg);
           min-height: 100vh;
-          color: white;
-          padding-top: 1rem;
+          box-shadow: 0 0 15px rgba(0,0,0,0.05);
+          padding-top: 2rem;
+          z-index: 100;
       }
+
+      .sidebar .text-center h4 {
+          color: var(--primary-color);
+          font-weight: 700;
+          letter-spacing: 1px;
+          margin-bottom: 2rem;
+      }
+
       .sidebar a {
-          color: #e1bee7;
+          color: #7c8db5;
           text-decoration: none;
           display: block;
-          padding: 10px 15px;
-          border-bottom: 1px solid #6a1b9a;
+          padding: 12px 25px;
+          margin: 5px 15px;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          font-weight: 500;
+          border-bottom: none; /* Remove old border */
       }
-      .sidebar a:hover, .sidebar a.active {
-          background-color: #8e24aa;
+
+      .sidebar a:hover {
+          background-color: #f0f3ff;
+          color: var(--primary-color);
+          padding-left: 25px; /* No indent shift */
+          border-left: none;
+      }
+
+      .sidebar a.active {
+          background-color: var(--primary-color);
+          color: white;
+          box-shadow: 0 5px 10px rgba(67, 94, 190, 0.3);
+      }
+      
+      .sidebar a i {
+          width: 25px;
+          text-align: center;
+      }
+
+      /* Navbar Styling */
+      .navbar-custom {
+          background-color: transparent;
+          box-shadow: none;
+          padding: 1rem 2rem;
+      }
+
+      .navbar-brand {
+          color: #2b3445 !important;
+          font-weight: 700;
+          font-size: 1.5rem;
+      }
+      
+      .navbar-toggler {
+          border: none;
+          color: #2b3445;
+      }
+      
+      .navbar-toggler-icon {
+          background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(43, 52, 69, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      /* Content Area */
+      .content-wrapper {
+          padding: 0;
+          background-color: transparent;
+          margin: 0;
+          border: none;
+          box-shadow: none;
+      }
+      
+      main {
+          padding: 20px 30px;
+      }
+
+      /* Card Styling */
+      .card {
+          border: none;
+          border-radius: 15px;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+          background-color: #fff;
+          margin-bottom: 20px;
+          transition: transform 0.2s;
+      }
+      
+      .card:hover {
+          transform: translateY(-2px);
+      }
+
+      .card-header {
+          background-color: white;
+          border-bottom: 1px solid #f0f0f0;
+          padding: 1.5rem;
+          border-radius: 15px 15px 0 0 !important;
+          font-weight: 600;
+      }
+
+      /* Button Styling */
+      .btn {
+          border-radius: 8px;
+          padding: 8px 20px;
+          font-weight: 500;
+          transition: all 0.3s;
+      }
+
+      .btn-primary {
+          background-color: var(--primary-color);
+          border-color: var(--primary-color);
+          box-shadow: 0 3px 6px rgba(67, 94, 190, 0.2);
+      }
+
+      .btn-primary:hover {
+          background-color: #354a96;
+          border-color: #354a96;
+          transform: translateY(-1px);
+          box-shadow: 0 5px 12px rgba(67, 94, 190, 0.3);
+      }
+      
+      /* Utilities Override */
+      .text-primary { color: var(--primary-color) !important; }
+      .bg-primary { background-color: var(--primary-color) !important; }
+      .btn-outline-primary {
+          color: var(--primary-color);
+          border-color: var(--primary-color);
+      }
+      .btn-outline-primary:hover {
+          background-color: var(--primary-color);
           color: white;
       }
-      .content-wrapper {
-          padding: 20px;
-          background-color: #fff;
-          margin: 15px;
-          border: 1px solid #d1c4e9;
-      }
-      /* Override bootstrap buttons to be purple */
-      .btn-primary {
-          background-color: #8e24aa;
-          border-color: #7b1fa2;
-      }
-      .btn-primary:hover {
-          background-color: #7b1fa2;
-          border-color: #6a1b9a;
-      }
+
       .page-header {
-          margin-bottom: 1.5rem;
-          border-bottom: 2px solid #e1bee7;
-          padding-bottom: 0.5rem;
+          margin-bottom: 2rem;
+          border-bottom: none;
+          padding-bottom: 0;
+      }
+      
+      .page-header h2 {
+          font-weight: 700;
+          color: #2b3445;
+      }
+      
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+          width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+          background: #f1f1f1; 
+      }
+      ::-webkit-scrollbar-thumb {
+          background: #ccc; 
+          border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+          background: #aaa; 
       }
   </style>
 </head>
@@ -210,7 +342,7 @@
                     <li>
                         <form action="{{ route('logout') }}" method="POST" class="w-100">
                             @csrf
-                            <button type="submit" class="btn btn-link w-100 text-start" style="color: #e1bee7; text-decoration: none; padding: 10px 15px;">
+                            <button type="submit" class="btn btn-link w-100 text-start" style="color: #7c8db5; text-decoration: none; padding: 12px 25px; margin: 5px 15px; font-weight: 500;">
                                 <i class="fas fa-sign-out-alt me-2"></i> Logout
                             </button>
                         </form>
@@ -228,7 +360,7 @@
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <span class="navbar-brand mb-0 h1">@yield('header_title', 'To-Do List')</span>
-                    <div class="ms-auto text-white">
+                    <div class="ms-auto text-muted">
                          @yield('header_subtitle', 'UKK')
                     </div>
                 </div>

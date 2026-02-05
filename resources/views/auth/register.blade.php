@@ -10,45 +10,80 @@
     <!-- FontAwesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body {
-            background-color: #f3e5f5; /* Light purple */
+            background-color: #f2f7ff;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             margin: 0;
             padding: 20px 0;
-            font-family: sans-serif;
+            font-family: 'Poppins', sans-serif;
+            color: #2b3445;
         }
         .register-card {
             background-color: white;
-            padding: 30px;
-            border-radius: 0; /* Boxy */
-            border: 1px solid #d1c4e9;
+            padding: 3rem;
+            border-radius: 20px;
+            border: none;
             width: 100%;
-            max-width: 500px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 550px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
         }
         .register-header h3 {
-            color: #4a148c;
-            font-weight: bold;
+            color: #2b3445;
+            font-weight: 700;
         }
         .btn-primary {
-            background-color: #7b1fa2;
-            border-color: #6a1b9a;
+            background-color: #435ebe;
+            border-color: #435ebe;
             width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(67, 94, 190, 0.2);
+            transition: all 0.3s;
         }
         .btn-primary:hover {
-            background-color: #6a1b9a;
-            border-color: #4a148c;
+            background-color: #354a96;
+            border-color: #354a96;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(67, 94, 190, 0.3);
+        }
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #e0e6ed;
+            background-color: #f8faff;
+            font-size: 0.95rem;
         }
         .form-control:focus {
-            border-color: #ab47bc;
-            box-shadow: 0 0 0 0.25rem rgba(171, 71, 188, 0.25);
+            border-color: #435ebe;
+            box-shadow: 0 0 0 4px rgba(67, 94, 190, 0.1);
+            background-color: #fff;
+        }
+        .input-group-text {
+            background-color: #f8faff;
+            border: 1px solid #e0e6ed;
+            border-radius: 10px 0 0 10px;
+            color: #6c757d;
+        }
+        .input-group .form-control {
+            border-radius: 0 10px 10px 0;
+            border-left: none;
         }
         a {
-            color: #7b1fa2;
+            color: #435ebe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover {
+            color: #2c3e50;
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -56,7 +91,7 @@
 
 <div class="register-card">
     <div class="text-center mb-4">
-        <h2 style="color: #6a1b9a;">Sewa Toys</h2>
+        <h2 style="color: #2b3445; font-weight: 700;">Sewa Toys</h2>
         <p class="text-muted">Create an account to get started</p>
     </div>
 
